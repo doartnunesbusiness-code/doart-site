@@ -11,7 +11,7 @@ Antes de publicar: trocar `__EMAIL__` (no `action` do formulário) pelo email ou
 e `__SITE_URL__` pelo endereço final do site. O primeiro envio pede confirmação por email.
 
 ## Consentimento
-- Endereço depois de publicar: `__SITE_URL__/consentimento/`.
+- Endereço depois de publicar: https://doartnunes.com/consentimento/.
 - O PDF é gerado no aparelho (jsPDF em `assets/jspdf.umd.min.js`, v4.2.1) e aberto na folha de partilha do iPad/iPhone → "Guardar em Ficheiros".
 - Guardar na pasta privada `DOART – Consentimentos/AAAA` (Google Drive da conta profissional). Apagar ao fim de 3 anos.
 - Idade: abaixo de 16 anos não avança; 16–17 exige representante legal presente e assinatura dele.
