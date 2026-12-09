@@ -222,7 +222,7 @@
     function par(rotulo, v) { texto(rotulo + ': ' + (v || '—'), { gap: 0.8 }); }
 
     // Cabeçalho
-    if (logoData) { doc.addImage(logoData.src, 'PNG', M, y, 16, 16 * logoData.r); }
+    if (logoData) { doc.addImage(logoData.src, 'PNG', M, y, 16, 16 * logoData.r, 'logo', 'FAST'); }
     doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text('DOART', M + 21, y + 7);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
     doc.text('Duarte Nunes · Tatuagem · Coimbra & Lisboa · doartnunes.business@gmail.com', M + 21, y + 12.5);
@@ -265,7 +265,7 @@
     function assinatura(rotulo, pad) {
       var w = 70, h = Math.min(30, w * pad.proporcao());
       quebra(h + 12);
-      doc.addImage(pad.imagem(), 'PNG', M, y, w, h);
+      doc.addImage(pad.imagem(), 'PNG', M, y, w, h, undefined, 'FAST');
       y += h + 1;
       doc.setDrawColor(120); doc.line(M, y, M + w, y); y += 4;
       texto(rotulo, { size: 9 });
