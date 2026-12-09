@@ -98,3 +98,4 @@ button:disabled { opacity: .6; }
 .alternativa { text-align: center; color: var(--cinza); font-size: 14px; margin-top: 26px; }
 .alternativa a { color: var(--tinta); font-weight: 700; }
 .armadilha { display: none; }
+.tally { display: block; border: 0; margin: 0 -8px; width: calc(100% + 16px); }

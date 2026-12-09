@@ -25,66 +25,15 @@
       A marcação só fica confirmada com o depósito, que é descontado no valor final.
     </div>
 
-    <!-- FormSubmit: depois da confirmação, trocar o email pelo código aleatório que o FormSubmit envia -->
-    <form id="pedido" action="https://formsubmit.co/0f8ad0f1b58da632b4abb3eb80f19c63" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" id="assunto" value="Novo pedido de marcação · DOART">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://doartnunesbusiness-code.github.io/doart-site/obrigado.html">
-      <input type="text" name="_honey" class="armadilha" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="Responder" id="responder" value="">
+    <!-- Formulário no Tally (guarda todos os pedidos e envia por email) -->
+    <iframe data-tally-src="https://tally.so/embed/1WlY21?hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1&amp;alignLeft=1"
+      loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0"
+      title="Pedido de marcação" class="tally"></iframe>
 
-      <div class="campo">
-          <label for="nome">Nome</label>
-          <input id="nome" name="Nome" type="text" autocomplete="name" required>
-      </div>
-      <div class="campo">
-          <label for="contacto">Instagram ou telemóvel</label>
-          <input id="contacto" name="Contacto" type="text" placeholder="@instagram ou 9xx xxx xxx" required>
-        </div>
-
-      <div class="campo">
-        <label for="ideia">A tua ideia</label>
-        <textarea id="ideia" name="Ideia" placeholder="Descreve o que queres: tema, estilo, cor ou preto e branco…" required></textarea>
-      </div>
-
-      <div class="campo">
-        <span class="legenda">Referência <span class="opcional">(opcional, até 3 fotos)</span></span>
-        <label class="upload" for="referencia">📷 Escolher foto(s)</label>
-        <input id="referencia" type="file" accept="image/*" multiple hidden>
-        <div id="anexos" hidden></div>
-        <div class="miniaturas" id="miniaturas"></div>
-      </div>
-
-      <div class="linha2">
-        <div class="campo">
-          <label for="zona">Zona do corpo</label>
-          <input id="zona" name="Zona do corpo" type="text" placeholder="ex.: antebraço" required>
-        </div>
-        <div class="campo">
-          <label for="tamanho">Tamanho (cm)</label>
-          <input id="tamanho" name="Tamanho aproximado (cm)" type="text" inputmode="decimal" placeholder="ex.: 10" required>
-        </div>
-      </div>
-
-      <div class="campo">
-        <label for="disponibilidade">Disponibilidade</label>
-        <input id="disponibilidade" name="Disponibilidade" type="text" placeholder="ex.: sábados, ou a partir de janeiro" required>
-      </div>
-
-      <fieldset class="cidades">
-        <legend class="legenda">Cidade</legend>
-        <label><input type="radio" name="Cidade" value="Coimbra" checked> Coimbra</label>
-        <label><input type="radio" name="Cidade" value="Lisboa"> Lisboa</label>
-      </fieldset>
-
-      <button type="submit" id="enviar">Enviar pedido</button>
-      <p class="estado" id="estado" role="status"></p>
-    </form>
-
-    <p class="alternativa">Preferes falar diretamente? <a href="https://www.instagram.com/doart_nunes/">Manda DM no Instagram</a></p>
+    <p class="alternativa">O formulário não abriu ou preferes falar diretamente? <a href="https://www.instagram.com/doart_nunes/">Manda DM no Instagram</a></p>
   </main>
 
-  <script src="assets/form.js"></script>
+  <script src="https://tally.so/widgets/embed.js" async onload="Tally.loadEmbeds()"></script>
+  <script>setTimeout(function(){document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})},3000)</script>
 </body>
 </html>
