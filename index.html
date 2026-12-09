@@ -25,12 +25,12 @@
       A marcação só fica confirmada com o depósito, que é descontado no valor final.
     </div>
 
-    <!-- FormSubmit: substituir __EMAIL__ pelo endereço (ou código) de destino -->
-    <form id="pedido" action="https://formsubmit.co/__EMAIL__" method="POST" enctype="multipart/form-data">
+    <!-- FormSubmit: depois da confirmação, trocar o email pelo código aleatório que o FormSubmit envia -->
+    <form id="pedido" action="https://formsubmit.co/doartnunes.business@gmail.com" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="_subject" value="Novo pedido de marcação · DOART">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="__SITE_URL__/obrigado.html">
+      <input type="hidden" name="_next" value="https://doartnunesbusiness-code.github.io/doart-site/obrigado.html">
       <input type="text" name="_honey" class="armadilha" tabindex="-1" autocomplete="off">
 
       <div class="campo">
