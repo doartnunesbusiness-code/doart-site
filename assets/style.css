@@ -1,0 +1,100 @@
+:root {
+  --papel: #f3efe6;
+  --tinta: #111;
+  --cinza: #6b665d;
+  --linha: #d9d2c3;
+  --ok: #1f6b3a;
+  --erro: #a3261b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.pagina { max-width: 520px; margin: 0 auto; padding: 28px 20px 48px; }
+
+/* Cabeçalho */
+.topo { text-align: center; margin-bottom: 24px; }
+.topo img { width: 112px; height: auto; display: block; margin: 0 auto 10px; }
+.marca { font-weight: 900; font-size: 34px; letter-spacing: .08em; margin: 0; line-height: 1; }
+.sub { margin: 6px 0 0; color: var(--cinza); font-size: 14px; }
+.sub a { color: inherit; }
+
+h1 { font-size: 22px; margin: 0 0 6px; }
+.intro { margin: 0 0 20px; color: var(--cinza); font-size: 15px; }
+
+/* Aviso do depósito */
+.aviso {
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 22px;
+  background: #fff;
+  font-size: 15px;
+}
+.aviso strong { display: block; margin-bottom: 2px; }
+
+/* Formulário */
+form { display: grid; gap: 18px; }
+.campo { display: grid; gap: 6px; }
+label, .legenda { font-weight: 700; font-size: 15px; }
+.opcional { font-weight: 400; color: var(--cinza); font-size: 13px; }
+.ajuda { color: var(--cinza); font-size: 13px; margin: 0; }
+input[type=text], input[type=tel], input[type=number], textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* evita zoom no iPhone */
+  padding: 12px 14px;
+  border: 1.5px solid var(--linha);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--tinta); }
+.linha2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+
+/* Upload */
+.upload {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1.5px dashed var(--cinza);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+}
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.miniaturas { display: flex; flex-wrap: wrap; gap: 8px; }
+.miniaturas img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--linha); }
+
+/* Cidade */
+.cidades { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; padding: 0; margin: 0; }
+.cidades legend { padding: 0; margin-bottom: 6px; }
+.cidades label {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1.5px solid var(--linha); border-radius: 10px; padding: 12px;
+  background: #fff; font-weight: 600; cursor: pointer;
+}
+.cidades input { accent-color: var(--tinta); }
+.cidades label:has(input:checked) { border-color: var(--tinta); background: var(--tinta); color: #fff; }
+
+/* Botão */
+button {
+  font: inherit; font-weight: 800; font-size: 17px; letter-spacing: .03em;
+  padding: 15px; border: 0; border-radius: 12px;
+  background: var(--tinta); color: #fff; cursor: pointer;
+}
+button:disabled { opacity: .6; }
+.estado { font-size: 14px; margin: 0; min-height: 1em; }
+.estado.erro { color: var(--erro); }
+
+.alternativa { text-align: center; color: var(--cinza); font-size: 14px; margin-top: 26px; }
+.alternativa a { color: var(--tinta); font-weight: 700; }
+.armadilha { display: none; }

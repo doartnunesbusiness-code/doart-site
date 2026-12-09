@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOART · Pedido de marcação</title>
+  <meta name="description" content="Pedido de marcação de tatuagem com DOART (Coimbra e Lisboa).">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <img src="assets/logo.png" alt="DOART" width="112" height="121">
+      <p class="marca">DOART</p>
+      <p class="sub">Tatuagem · Coimbra &amp; Lisboa · <a href="https://instagram.com/doart_nuns">@doart_nuns</a></p>
+    </header>
+
+    <h1>Pedido de marcação</h1>
+    <p class="intro">Preenche em 1 minuto. Respondo com o valor e as datas disponíveis.</p>
+
+    <div class="aviso">
+      <strong>Depósito de 20 €</strong>
+      A marcação só fica confirmada com o depósito, que é descontado no valor final.
+    </div>
+
+    <!-- FormSubmit: substituir __EMAIL__ pelo endereço (ou código) de destino -->
+    <form id="pedido" action="https://formsubmit.co/__EMAIL__" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Novo pedido de marcação · DOART">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="__SITE_URL__/obrigado.html">
+      <input type="text" name="_honey" class="armadilha" tabindex="-1" autocomplete="off">
+
+      <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="Nome" type="text" autocomplete="name" required>
+      </div>
+      <div class="campo">
+          <label for="contacto">Instagram ou telemóvel</label>
+          <input id="contacto" name="Contacto" type="text" placeholder="@instagram ou 9xx xxx xxx" required>
+        </div>
+
+      <div class="campo">
+        <label for="ideia">A tua ideia</label>
+        <textarea id="ideia" name="Ideia" placeholder="Descreve o que queres: tema, estilo, cor ou preto e branco…" required></textarea>
+      </div>
+
+      <div class="campo">
+        <span class="legenda">Referência <span class="opcional">(opcional, até 3 fotos)</span></span>
+        <label class="upload" for="referencia">📷 Escolher foto(s)</label>
+        <input id="referencia" type="file" accept="image/*" multiple hidden>
+        <div id="anexos" hidden></div>
+        <div class="miniaturas" id="miniaturas"></div>
+      </div>
+
+      <div class="linha2">
+        <div class="campo">
+          <label for="zona">Zona do corpo</label>
+          <input id="zona" name="Zona do corpo" type="text" placeholder="ex.: antebraço" required>
+        </div>
+        <div class="campo">
+          <label for="tamanho">Tamanho (cm)</label>
+          <input id="tamanho" name="Tamanho aproximado (cm)" type="text" inputmode="decimal" placeholder="ex.: 10" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="disponibilidade">Disponibilidade</label>
+        <input id="disponibilidade" name="Disponibilidade" type="text" placeholder="ex.: sábados, ou a partir de janeiro" required>
+      </div>
+
+      <fieldset class="cidades">
+        <legend class="legenda">Cidade</legend>
+        <label><input type="radio" name="Cidade" value="Coimbra" checked> Coimbra</label>
+        <label><input type="radio" name="Cidade" value="Lisboa"> Lisboa</label>
+      </fieldset>
+
+      <button type="submit" id="enviar">Enviar pedido</button>
+      <p class="estado" id="estado" role="status"></p>
+    </form>
+
+    <p class="alternativa">Preferes falar diretamente? <a href="https://ig.me/m/doart_nuns">Manda DM no Instagram</a></p>
+  </main>
+
+  <script src="assets/form.js"></script>
+</body>
+</html>
