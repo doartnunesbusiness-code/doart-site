@@ -95,7 +95,7 @@
       return 'WhatsApp: https://wa.me/' + num;
     }
     var m = c.match(/(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?$/);
-    if (m) return 'Instagram: https://ig.me/m/' + m[1];
+    if (m) return 'Instagram: https://www.instagram.com/' + m[1] + '/';
     return 'Ver o contacto abaixo';
   }
 
