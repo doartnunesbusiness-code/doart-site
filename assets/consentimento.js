@@ -6,7 +6,7 @@
 
   // Envio direto para o Google Drive do Duarte (Google Apps Script, ver LEIAME).
   // Vazio = não envia; usa só a folha de partilha do iPad.
-  var ENVIO_URL = '';
+  var ENVIO_URL = 'https://script.google.com/macros/s/AKfycbzKcX6dqO86CTd9pATOx7InpnpFzrL4Ds7WWw3lpn0kIfruur4ZpY1jA8n-YEg976Kb/exec';
   var ENVIO_CHAVE = 'b00481604e2c28b986aac4c1';
 
   var IDADE_MINIMA = 16;   // abaixo disto não avança
