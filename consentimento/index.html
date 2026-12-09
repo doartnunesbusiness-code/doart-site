@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DOART · Consentimento</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Consentimento">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/consentimento.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <img src="../assets/logo.png" alt="DOART" width="112" height="121">
+      <p class="marca">DOART</p>
+      <p class="sub">Tatuagem · Coimbra &amp; Lisboa · @doart_nuns</p>
+    </header>
+
+    <h1>Consentimento para tatuagem</h1>
+    <p class="intro">Preenche antes da sessão. Demora cerca de 3 minutos. As respostas ficam só no PDF que é guardado no fim; esta página não envia nada para a internet.</p>
+
+    <form id="consent" novalidate autocomplete="off">
+
+      <!-- 1. Dados -->
+      <section class="bloco">
+        <h2><span class="num">1</span> Os teus dados</h2>
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" type="text" autocomplete="name" required>
+        </div>
+        <div class="linha2">
+          <div class="campo">
+            <label for="nascimento">Data de nascimento</label>
+            <input id="nascimento" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="telemovel">Telemóvel</label>
+            <input id="telemovel" type="tel" inputmode="tel" autocomplete="tel" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="email">Email <span class="opcional">(opcional, para receberes uma cópia)</span></label>
+          <input id="email" type="email" inputmode="email" autocomplete="email">
+        </div>
+        <p class="ajuda">O documento de identificação é mostrado ao artista no estúdio. O número não fica registado.</p>
+
+        <div id="blocoMenor" class="menor" hidden>
+          <strong>Menor de 18 anos</strong>
+          <p>Só tatuamos menores com o pai, mãe ou representante legal presente, que também assina este documento.</p>
+          <div class="campo">
+            <label for="respNome">Nome do representante legal</label>
+            <input id="respNome" type="text">
+          </div>
+          <div class="campo">
+            <label for="respRelacao">Relação com o menor</label>
+            <input id="respRelacao" type="text" placeholder="ex.: mãe">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Tatuagem -->
+      <section class="bloco">
+        <h2><span class="num">2</span> A tatuagem</h2>
+        <div class="campo">
+          <label for="descricao">Desenho</label>
+          <input id="descricao" type="text" placeholder="ex.: rosa fine line" required>
+        </div>
+        <div class="linha2">
+          <div class="campo">
+            <label for="zona">Zona do corpo</label>
+            <input id="zona" type="text" placeholder="ex.: antebraço esquerdo" required>
+          </div>
+          <div class="campo">
+            <label for="dataSessao">Data da sessão</label>
+            <input id="dataSessao" type="date" required>
+          </div>
+        </div>
+        <fieldset class="cidades">
+          <legend class="legenda">Local</legend>
+          <label><input type="radio" name="cidade" value="Coimbra" checked> Coimbra</label>
+          <label><input type="radio" name="cidade" value="Lisboa"> Lisboa</label>
+        </fieldset>
+      </section>
+
+      <!-- 3. Saúde -->
+      <section class="bloco">
+        <h2><span class="num">3</span> Saúde</h2>
+        <p class="ajuda">Serve só para fazer a tatuagem em segurança. Se responderes "Sim", escreve um pormenor.</p>
+        <div id="saude" class="perguntas"></div>
+        <div class="campo">
+          <label for="saudeOutra">Mais alguma coisa que eu deva saber? <span class="opcional">(opcional)</span></label>
+          <textarea id="saudeOutra" rows="2"></textarea>
+        </div>
+      </section>
+
+      <!-- 4. Riscos e cuidados -->
+      <section class="bloco">
+        <h2><span class="num">4</span> Riscos e cuidados</h2>
+        <details class="texto" open>
+          <summary>Ler antes de assinar</summary>
+          <ul>
+            <li>Uma tatuagem é permanente. Removê-la é difícil, caro e pode deixar marca.</li>
+            <li>Pode haver dor, vermelhidão, inchaço e pequenas crostas nos primeiros dias.</li>
+            <li>Mesmo com material esterilizado e descartável, existe risco de infeção, reação alérgica às tintas ou cicatrização irregular.</li>
+            <li>O resultado final depende da tua pele e dos cuidados depois da sessão. Cores e traços podem mudar um pouco com o tempo e o sol.</li>
+          </ul>
+          <p><strong>Cuidados nas primeiras 2 a 3 semanas</strong></p>
+          <ul>
+            <li>Lava com as mãos limpas, água morna e sabão neutro, 2 a 3 vezes por dia. Seca com papel, sem esfregar.</li>
+            <li>Aplica uma camada fina do creme recomendado.</li>
+            <li>Não arranques crostas nem coces.</li>
+            <li>Evita praia, piscina, sauna e banhos de imersão.</li>
+            <li>Evita sol direto; depois de cicatrizar usa protetor solar alto.</li>
+            <li>Se tiveres febre, pus, dor forte ou vermelhidão a alastrar, contacta-me e procura um médico.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- 5. Fotos -->
+      <section class="bloco">
+        <h2><span class="num">5</span> Fotos da tatuagem</h2>
+        <p class="ajuda">Posso tirar fotos da tatuagem para o portfólio e para o Instagram @doart_nuns? Podes mudar de ideias a qualquer momento.</p>
+        <fieldset class="opcoes">
+          <label><input type="radio" name="fotos" value="Sim, pode publicar"> Sim, pode publicar</label>
+          <label><input type="radio" name="fotos" value="Sim, mas só a tatuagem (sem cara nem elementos que me identifiquem)"> Sim, mas só a tatuagem, sem a minha cara</label>
+          <label><input type="radio" name="fotos" value="Não autorizo publicação"> Não</label>
+        </fieldset>
+        <div class="campo">
+          <label for="insta">O teu Instagram para identificar <span class="opcional">(opcional)</span></label>
+          <input id="insta" type="text" placeholder="@">
+        </div>
+      </section>
+
+      <!-- 6. Declarações -->
+      <section class="bloco">
+        <h2><span class="num">6</span> Declarações</h2>
+        <div class="checks">
+          <label><input type="checkbox" class="obrig" value="As informações que dei são verdadeiras e completas."> As informações que dei são verdadeiras e completas.</label>
+          <label><input type="checkbox" class="obrig" value="Li e percebi os riscos e os cuidados depois da sessão."> Li e percebi os riscos e os cuidados depois da sessão.</label>
+          <label><input type="checkbox" class="obrig" value="Aprovei o desenho, o tamanho e a zona do corpo."> Aprovei o desenho, o tamanho e a zona do corpo.</label>
+          <label><input type="checkbox" class="obrig" value="Não estou sob efeito de álcool ou drogas."> Não estou sob efeito de álcool ou drogas.</label>
+          <label><input type="checkbox" class="obrig" value="Dou o meu consentimento explícito para o tratamento dos meus dados de saúde, só para esta tatuagem (RGPD, art. 9.º, n.º 2, alínea a)."> Dou o meu consentimento explícito para o tratamento dos meus dados de saúde, só para esta tatuagem.</label>
+        </div>
+        <details class="texto">
+          <summary>Proteção de dados (RGPD)</summary>
+          <p><strong>Responsável:</strong> Duarte Nunes (DOART), doartnunes.business@gmail.com.</p>
+          <p><strong>Para quê:</strong> avaliar se é seguro tatuar, ter prova do teu consentimento e, se autorizares, publicar fotos da tatuagem.</p>
+          <p><strong>Base legal:</strong> o teu consentimento explícito (art. 6.º, n.º 1, a) e art. 9.º, n.º 2, a) do RGPD) e o interesse legítimo em guardar prova do serviço.</p>
+          <p><strong>Onde fica:</strong> num PDF guardado numa pasta privada do artista. Não é partilhado com terceiros.</p>
+          <p><strong>Durante quanto tempo:</strong> 3 anos depois da sessão; depois é apagado.</p>
+          <p><strong>Os teus direitos:</strong> pedir acesso, correção ou apagamento dos dados e retirar a autorização das fotos, pelo email acima. Podes apresentar queixa à CNPD (cnpd.pt).</p>
+        </details>
+      </section>
+
+      <!-- 7. Assinatura -->
+      <section class="bloco">
+        <h2><span class="num">7</span> Assinatura</h2>
+        <p class="ajuda">Assina com o dedo dentro do quadro.</p>
+        <div class="assinatura">
+          <canvas id="assCliente" aria-label="Assinatura do cliente"></canvas>
+          <button type="button" class="limpar" data-limpar="assCliente">Limpar</button>
+        </div>
+        <div id="assRespBloco" hidden>
+          <p class="legenda">Assinatura do representante legal</p>
+          <div class="assinatura">
+            <canvas id="assResp" aria-label="Assinatura do representante legal"></canvas>
+            <button type="button" class="limpar" data-limpar="assResp">Limpar</button>
+          </div>
+        </div>
+        <p class="ajuda" id="dataHoje"></p>
+      </section>
+
+      <!-- Só para o artista -->
+      <section class="bloco artista">
+        <h2>Só para o artista</h2>
+        <div class="checks">
+          <label><input type="checkbox" id="docVerificado"> Vi o documento de identificação e a idade confere.</label>
+        </div>
+        <div class="campo">
+          <label for="notasArtista">Notas <span class="opcional">(opcional: tintas, lote, agulhas)</span></label>
+          <input id="notasArtista" type="text">
+        </div>
+      </section>
+
+      <button type="submit" id="guardar">Assinar e guardar PDF</button>
+      <p class="estado" id="estado" role="status"></p>
+    </form>
+
+    <div id="feito" class="feito" hidden>
+      <h2>Consentimento guardado ✔</h2>
+      <p>Obrigado! Está tudo pronto para a sessão.</p>
+      <p class="ajuda">Se preencheste no teu telemóvel, envia o PDF ao artista por WhatsApp ou para doartnunes.business@gmail.com.</p>
+      <button type="button" id="partilharOutraVez" class="secundario">Guardar o PDF outra vez</button>
+      <button type="button" id="novo">Novo cliente</button>
+    </div>
+  </main>
+
+  <script src="../assets/jspdf.umd.min.js"></script>
+  <script src="../assets/consentimento.js"></script>
+</body>
+</html>
