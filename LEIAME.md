@@ -15,3 +15,4 @@ e `__SITE_URL__` pelo endereço final do site. O primeiro envio pede confirmaç�
 - O PDF é gerado no aparelho (jsPDF em `assets/jspdf.umd.min.js`, v4.2.1) e aberto na folha de partilha do iPad/iPhone → "Guardar em Ficheiros".
 - Guardar na pasta privada `DOART – Consentimentos/AAAA` (Google Drive da conta profissional). Apagar ao fim de 3 anos.
 - Idade: abaixo de 16 anos não avança; 16–17 exige representante legal presente e assinatura dele.
+- Envio direto para o Drive: `drive-script/` (Google Apps Script na conta profissional). Pôr o URL `/exec` em `ENVIO_URL` no `assets/consentimento.js`. Sem URL ou sem internet, usa a folha de partilha.

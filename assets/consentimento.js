@@ -4,6 +4,11 @@
 (function () {
   'use strict';
 
+  // Envio direto para o Google Drive do Duarte (Google Apps Script, ver LEIAME).
+  // Vazio = não envia; usa só a folha de partilha do iPad.
+  var ENVIO_URL = '';
+  var ENVIO_CHAVE = 'b00481604e2c28b986aac4c1';
+
   var IDADE_MINIMA = 16;   // abaixo disto não avança
   var MAIORIDADE = 18;     // entre 16 e 17: exige representante legal presente
 
@@ -324,15 +329,57 @@
       mostrar('Não foi possível gerar o PDF. Tenta outra vez.', true);
       return;
     }
+    if (ENVIO_URL) {
+      mostrar('A guardar na pasta do Drive…');
+      $('guardar').disabled = true;
+      enviarDrive(ultimoPdf).then(function () {
+        terminar('Guardado na pasta do Drive ✔', false);
+      }).catch(function () {
+        terminar('Não foi possível guardar no Drive (sem internet?). Carrega em "Guardar o PDF" e escolhe Drive › DOART – Consentimentos.', true);
+      });
+      return;
+    }
     entregar(ultimoPdf).then(function () {
-      mostrar('');
-      form.hidden = true;
-      $('feito').hidden = false;
-      window.scrollTo(0, 0);
+      terminar('', false);
     }).catch(function () {
       mostrar('PDF não guardado. Carrega outra vez em "Assinar e guardar PDF" e escolhe "Guardar em Ficheiros".', true);
     });
   });
+
+  function terminar(msg, erro) {
+    mostrar('');
+    $('guardar').disabled = false;
+    form.hidden = true;
+    $('feito').hidden = false;
+    $('feitoMsg').textContent = msg;
+    $('feitoMsg').className = 'ajuda' + (erro ? ' erro' : '');
+    $('partilharOutraVez').textContent = erro ? 'Guardar o PDF' : 'Guardar o PDF outra vez';
+    if (erro) $('partilharOutraVez').className = '';
+    window.scrollTo(0, 0);
+  }
+
+  function enviarDrive(ficheiro) {
+    return new Promise(function (resolve, reject) {
+      var leitor = new FileReader();
+      leitor.onerror = reject;
+      leitor.onload = function () {
+        var base64 = String(leitor.result).split(',')[1];
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var tempo = setTimeout(function () { if (ctrl) ctrl.abort(); reject(new Error('tempo')); }, 25000);
+        // text/plain evita o pedido prévio de CORS que o Apps Script não aceita.
+        fetch(ENVIO_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ chave: ENVIO_CHAVE, nome: ficheiro.name, ano: valor('dataSessao').slice(0, 4), pdf: base64 }),
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          clearTimeout(tempo);
+          if (j && j.ok) resolve(j); else reject(new Error(j && j.erro));
+        }).catch(function (e) { clearTimeout(tempo); reject(e); });
+      };
+      leitor.readAsDataURL(ficheiro);
+    });
+  }
 
   $('partilharOutraVez').addEventListener('click', function () { if (ultimoPdf) entregar(ultimoPdf).catch(function () {}); });
   $('novo').addEventListener('click', function () {

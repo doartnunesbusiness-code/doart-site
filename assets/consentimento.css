@@ -78,3 +78,4 @@ textarea { min-height: 60px; }
 .feito p { margin: 0; color: var(--cinza); }
 button.secundario { background: #fff; color: var(--tinta); border: 1.5px solid var(--tinta); }
 input.falta, textarea.falta { border-color: var(--erro) !important; }
+.feito .erro { color: var(--erro); }
