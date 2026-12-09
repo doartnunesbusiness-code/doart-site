@@ -98,3 +98,8 @@ button:disabled { opacity: .6; }
 .alternativa { text-align: center; color: var(--cinza); font-size: 14px; margin-top: 26px; }
 .alternativa a { color: var(--tinta); font-weight: 700; }
 .armadilha { display: none; }
+.tally { display: block; border: 0; margin: 0 -8px; width: calc(100% + 16px); }
+.idiomas { display: flex; justify-content: flex-end; gap: 6px; margin: -8px 0 4px; }
+.idiomas button { font: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px; min-height: 36px;
+  border-radius: 999px; border: 1.5px solid var(--tinta); background: transparent; color: var(--tinta); letter-spacing: .05em; }
+.idiomas button[aria-pressed="true"] { background: var(--tinta); color: #fff; }

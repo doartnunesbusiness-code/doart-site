@@ -107,12 +107,36 @@
     document.getElementById('assunto').value = 'Pedido DOART · ' + nome + (cidade ? ' · ' + cidade : '');
     botao.disabled = true;
     botao.textContent = 'A enviar…';
+    try { sessionStorage.setItem('doart-enviado', '1'); } catch (e) {}
     mostrar('');
   });
+
+  // Guarda o texto escrito no telemóvel da pessoa. Se o envio falhar (ex.: FormSubmit em baixo)
+  // e ela voltar atrás, não perde o que escreveu. Apaga-se na página de obrigado.
+  var CHAVE = 'doart-pedido';
+  var campos = ['Nome', 'Contacto', 'Ideia', 'Zona do corpo', 'Tamanho aproximado (cm)', 'Disponibilidade'];
+  function guardar() {
+    var d = {};
+    campos.forEach(function (n) { d[n] = form.elements[n].value; });
+    var c = form.querySelector('input[name="Cidade"]:checked'); d.Cidade = c ? c.value : '';
+    try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) {}
+  }
+  try {
+    var salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+    if (salvo) {
+      campos.forEach(function (n) { if (salvo[n] && !form.elements[n].value) form.elements[n].value = salvo[n]; });
+      var r = form.querySelector('input[name="Cidade"][value="' + salvo.Cidade + '"]'); if (r) r.checked = true;
+    }
+  } catch (e) {}
+  form.addEventListener('input', guardar);
+  form.addEventListener('change', guardar);
 
   // Se a pessoa voltar atrás no navegador, reativa o botão.
   window.addEventListener('pageshow', function () {
     botao.disabled = false;
     botao.textContent = 'Enviar pedido';
+    if (sessionStorage.getItem('doart-enviado')) {
+      mostrar('Se o envio deu erro, os teus dados continuam aqui. Volta a juntar a foto e toca em Enviar, ou manda DM.', true);
+    }
   });
 })();
