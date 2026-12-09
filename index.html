@@ -11,29 +11,69 @@
 </head>
 <body>
   <main class="pagina">
+    <div class="idiomas" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt">PT</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
     <header class="topo">
       <img src="assets/logo.png" alt="DOART" width="112" height="121">
       <p class="marca">DOART</p>
-      <p class="sub">Tatuagem · Coimbra &amp; Lisboa · <a href="https://www.instagram.com/doart_nunes/">@doart_nunes</a></p>
+      <p class="sub"><span data-t="sub"></span> · <a href="https://www.instagram.com/doart_nunes/">@doart_nunes</a></p>
     </header>
 
-    <h1>Pedido de marcação</h1>
-    <p class="intro">Preenche em 1 minuto. Respondo com o valor e as datas disponíveis.</p>
+    <h1 data-t="h1"></h1>
+    <p class="intro" data-t="intro"></p>
 
     <div class="aviso">
-      <strong>Depósito de 20 €</strong>
-      A marcação só fica confirmada com o depósito, que é descontado no valor final.
+      <strong data-t="dep"></strong>
+      <span data-t="depTxt"></span>
     </div>
 
-    <!-- Formulário no Tally (guarda todos os pedidos e envia por email) -->
-    <iframe data-tally-src="https://tally.so/embed/1WlY21?hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1&amp;alignLeft=1"
-      loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0"
-      title="Pedido de marcação" class="tally"></iframe>
+    <!-- Formulários no Tally (PT 1WlY21, EN WJN6xk): guardam os pedidos e enviam por email -->
+    <div id="caixa-form"></div>
 
-    <p class="alternativa">O formulário não abriu ou preferes falar diretamente? <a href="https://www.instagram.com/doart_nunes/">Manda DM no Instagram</a></p>
+    <p class="alternativa"><span data-t="alt"></span> <a href="https://www.instagram.com/doart_nunes/" data-t="dm"></a></p>
   </main>
 
+  <script>
+  (function () {
+    var T = {
+      pt: { sub: 'Tatuagem · Coimbra & Lisboa', h1: 'Pedido de marcação',
+            intro: 'Preenche em 1 minuto. Respondo com o valor e as datas disponíveis.',
+            dep: 'Depósito de 20 €', depTxt: 'A marcação só fica confirmada com o depósito, que é descontado no valor final.',
+            alt: 'O formulário não abriu ou preferes falar diretamente?', dm: 'Manda DM no Instagram',
+            form: '1WlY21', titulo: 'DOART · Pedido de marcação' },
+      en: { sub: 'Tattoo · Coimbra & Lisbon', h1: 'Booking request',
+            intro: 'Takes 1 minute. I’ll reply with the price and available dates.',
+            dep: '€20 deposit', depTxt: 'Your booking is confirmed once the deposit is paid. It’s deducted from the final price.',
+            alt: 'Form not loading, or prefer to talk?', dm: 'Send me a DM on Instagram',
+            form: 'WJN6xk', titulo: 'DOART · Booking request' }
+    };
+    var caixa = document.getElementById('caixa-form');
+    function mudar(l) {
+      var t = T[l];
+      document.documentElement.lang = l === 'pt' ? 'pt-PT' : 'en';
+      document.title = t.titulo;
+      document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.dataset.t]; });
+      document.querySelectorAll('.idiomas button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+      var url = 'https://tally.so/embed/' + t.form + '?hideTitle=1&transparentBackground=1&dynamicHeight=1&alignLeft=1';
+      var f = document.createElement('iframe');
+      f.setAttribute('data-tally-src', url);
+      f.className = 'tally'; f.width = '100%'; f.height = '900'; f.title = t.h1;
+      f.setAttribute('frameborder', '0');
+      caixa.innerHTML = ''; caixa.appendChild(f);
+      if (window.Tally) { window.Tally.loadEmbeds(); }
+      setTimeout(function () { if (!f.src) f.src = url; }, 3000);
+      try { localStorage.setItem('doart-lang', l); } catch (e) {}
+    }
+    var guardado = null; try { guardado = localStorage.getItem('doart-lang'); } catch (e) {}
+    var inicial = guardado || (/^pt/i.test(navigator.language || '') ? 'pt' : 'en');
+    document.querySelectorAll('.idiomas button').forEach(function (b) {
+      b.addEventListener('click', function () { mudar(b.dataset.lang); });
+    });
+    mudar(inicial);
+  })();
+  </script>
   <script src="https://tally.so/widgets/embed.js" async onload="Tally.loadEmbeds()"></script>
-  <script>setTimeout(function(){document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})},3000)</script>
 </body>
 </html>
