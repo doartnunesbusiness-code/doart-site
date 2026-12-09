@@ -3,7 +3,7 @@
 // para caberem no limite de 10 MB do FormSubmit e chegarem rápido ao email.
 (function () {
   var MAX_FOTOS = 3;
-  var MAX_LADO = 1600;
+  var MAX_LADO = 1280;
   var LIMITE_BYTES = 9.5 * 1024 * 1024;
 
   var form = document.getElementById('pedido');
@@ -34,7 +34,7 @@
           if (!blob) return resolve(ficheiro);
           var nome = (ficheiro.name || 'referencia').replace(/\.[^.]+$/, '') + '.jpg';
           resolve(new File([blob], nome, { type: 'image/jpeg' }));
-        }, 'image/jpeg', 0.82);
+        }, 'image/jpeg', 0.75);
       };
       img.onerror = function () { URL.revokeObjectURL(url); resolve(ficheiro); };
       img.src = url;
@@ -85,8 +85,26 @@
     });
   });
 
+  // Link direto para responder ao cliente (Instagram ou WhatsApp) e assunto com nome e cidade.
+  function linkResposta(contacto) {
+    var c = (contacto || '').trim();
+    var num = c.replace(/[\s().-]/g, '');
+    if (/^(\+|00)?\d{9,15}$/.test(num)) {
+      num = num.replace(/^\+|^00/, '');
+      if (num.length === 9) num = '351' + num;
+      return 'WhatsApp: https://wa.me/' + num;
+    }
+    var m = c.match(/(?:instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?$/);
+    if (m) return 'Instagram: https://www.instagram.com/' + m[1] + '/';
+    return 'Ver o contacto abaixo';
+  }
+
   form.addEventListener('submit', function (ev) {
     if (aProcessar) { ev.preventDefault(); return; }
+    var nome = (form.elements['Nome'].value || '').trim();
+    var cidade = (form.querySelector('input[name="Cidade"]:checked') || {}).value || '';
+    document.getElementById('responder').value = linkResposta(form.elements['Contacto'].value);
+    document.getElementById('assunto').value = 'Pedido DOART · ' + nome + (cidade ? ' · ' + cidade : '');
     botao.disabled = true;
     botao.textContent = 'A enviar…';
     mostrar('');

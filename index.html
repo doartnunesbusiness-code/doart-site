@@ -14,7 +14,7 @@
     <header class="topo">
       <img src="assets/logo.png" alt="DOART" width="112" height="121">
       <p class="marca">DOART</p>
-      <p class="sub">Tatuagem · Coimbra &amp; Lisboa · <a href="https://instagram.com/doart_nunes">@doart_nunes</a></p>
+      <p class="sub">Tatuagem · Coimbra &amp; Lisboa · <a href="https://www.instagram.com/doart_nunes/">@doart_nunes</a></p>
     </header>
 
     <h1>Pedido de marcação</h1>
@@ -26,12 +26,13 @@
     </div>
 
     <!-- FormSubmit: depois da confirmação, trocar o email pelo código aleatório que o FormSubmit envia -->
-    <form id="pedido" action="https://formsubmit.co/doartnunes.business@gmail.com" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="Novo pedido de marcação · DOART">
+    <form id="pedido" action="https://formsubmit.co/0f8ad0f1b58da632b4abb3eb80f19c63" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" id="assunto" value="Novo pedido de marcação · DOART">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://doartnunesbusiness-code.github.io/doart-site/obrigado.html">
       <input type="text" name="_honey" class="armadilha" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="Responder" id="responder" value="">
 
       <div class="campo">
           <label for="nome">Nome</label>
@@ -81,7 +82,7 @@
       <p class="estado" id="estado" role="status"></p>
     </form>
 
-    <p class="alternativa">Preferes falar diretamente? <a href="https://ig.me/m/doart_nunes">Manda DM no Instagram</a></p>
+    <p class="alternativa">Preferes falar diretamente? <a href="https://www.instagram.com/doart_nunes/">Manda DM no Instagram</a></p>
   </main>
 
   <script src="assets/form.js"></script>
