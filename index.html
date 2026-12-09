@@ -27,11 +27,12 @@
 
     <!-- FormSubmit: depois da confirmação, trocar o email pelo código aleatório que o FormSubmit envia -->
     <form id="pedido" action="https://formsubmit.co/0f8ad0f1b58da632b4abb3eb80f19c63" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="Novo pedido de marcação · DOART">
+      <input type="hidden" name="_subject" id="assunto" value="Novo pedido de marcação · DOART">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://doartnunesbusiness-code.github.io/doart-site/obrigado.html">
       <input type="text" name="_honey" class="armadilha" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="Responder" id="responder" value="">
 
       <div class="campo">
           <label for="nome">Nome</label>
